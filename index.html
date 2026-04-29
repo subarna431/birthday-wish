@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  min-height:100%;
+  overflow-x:hidden;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#fff0f5,#ffd6e8,#ffc0d9);
+}
+
+/* 💗 hearts (flowing love) */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  width:12px;
+  height:12px;
+  background:#ff6fa5;
+  transform:rotate(45deg);
+  animation:float 7s linear infinite;
+  opacity:0.7;
+}
+
+.heart::before,.heart::after{
+  content:'';
+  position:absolute;
+  width:12px;
+  height:12px;
+  background:#ff6fa5;
+  border-radius:50%;
+}
+
+.heart::before{top:-6px;}
+.heart::after{left:-6px;}
+
+@keyframes float{
+  0%{transform:translateY(0) rotate(45deg);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-110vh) rotate(45deg);opacity:0;}
+}
+
+/* layout */
+body{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:20px;
+}
+
+/* 💗 card */
+.card{
+  width:100%;
+  max-width:520px;
+  background:rgba(255,255,255,0.75);
+  border-radius:25px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(255,105,180,0.25);
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  color:#ff3f94;
+}
+
+.name{
+  font-family:'Playfair Display',serif;
+  font-size:30px;
+  color:#ff4fa3;
+  margin-top:5px;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px #ff9ac6;}
+  to{text-shadow:0 0 25px #ff4fa3;}
+}
+
+/* DROP */
+.dropzone{
+  margin-top:15px;
+  border:2px dashed #ff4fa3;
+  padding:18px;
+  border-radius:15px;
+  color:#ff4fa3;
+}
+
+/* SLIDER */
+.slider{
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+}
+
+.slider img{
+  width:90%;
+  max-width:300px;
+  aspect-ratio:9/16;
+  object-fit:cover;
+  border-radius:22px;
+  display:none;
+  box-shadow:0 10px 30px rgba(255,105,180,0.25);
+}
+
+.slider img.active{
+  display:block;
+}
+
+/* buttons */
+button{
+  margin-top:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(45deg,#ff4fa3,#ff9ac6);
+  color:white;
+  cursor:pointer;
+}
+
+/* 💌 popup */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+}
+
+.popup.active{
+  opacity:1;
+  pointer-events:all;
+}
+
+.popup-box{
+  background:white;
+  width:85%;
+  max-width:320px;
+  padding:20px;
+  border-radius:20px;
+  text-align:center;
+}
+
+#typing{
+  margin-top:10px;
+  font-size:14px;
+  color:#6a4c6d;
+  min-height:60px;
+  white-space:pre-line;
+}
+
+/* 🎉 confetti boom */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:-10px;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+/* 📱 responsive */
+@media(max-width:500px){
+  .name{font-size:26px;}
+  .slider img{max-width:240px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💗 floating hearts -->
+<div class="heart" style="left:10%"></div>
+<div class="heart" style="left:30%;animation-delay:2s"></div>
+<div class="heart" style="left:50%;animation-delay:1s"></div>
+<div class="heart" style="left:70%;animation-delay:3s"></div>
+<div class="heart" style="left:90%;animation-delay:1.5s"></div>
+
+<div class="card">
+  <h1>Happy Birthday 🎂</h1>
+  <div class="name">RODELA</div>
+
+  <div class="dropzone">
+    Some moments with you  💗
+  </div>
+
+  <div class="slider" id="slider"></div>
+
+  <div>
+    <button onclick="prevImg()">⬅</button>
+    <button onclick="nextImg()">➡</button>
+  </div>
+
+  <button onclick="openPopup()">Open 💌</button>
+</div>
+
+<!-- 💌 popup -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h2>💖 Surprise</h2>
+    <p id="typing"></p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+
+/* 💗 9 images */
+let images=[
+   "./rodela.jpeg",
+  "./rodela2.jpeg",
+  "./rodela3.jpeg",
+  "./rodela4.jpeg",
+  "./rodela5.jpeg",
+  "./rodela6.jpeg",
+  "./rodela7.jpeg",
+  "./rodela8.jpeg",
+  "./rodela9.jpeg"
+];
+
+let index=0;
+
+/* render */
+function render(){
+  let s=document.getElementById("slider");
+  s.innerHTML="";
+
+  images.forEach((img,i)=>{
+    let el=document.createElement("img");
+    el.src=img;
+    if(i===0) el.classList.add("active");
+    s.appendChild(el);
+  });
+}
+render();
+
+/* show */
+function show(){
+  let all=document.querySelectorAll(".slider img");
+  all.forEach((img,i)=>{
+    img.classList.remove("active");
+    if(i===index) img.classList.add("active");
+  });
+}
+
+function nextImg(){
+  index=(index+1)%images.length;
+  show();
+}
+
+function prevImg(){
+  index=(index-1+images.length)%images.length;
+  show();
+}
+
+/* 💌 typing */
+let text="You’re not just a memory…\nYou’re a feeling I never forgot 💗\nSome people stay in the heart forever.";
+let i=0;
+let started=false;
+
+function type(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML+=text[i];
+    i++;
+    setTimeout(type,40);
+  }
+}
+
+/* 🎉 confetti boom */
+function confetti(){
+  for(let i=0;i<60;i++){
+    let c=document.createElement("div");
+    c.classList.add("confetti");
+    document.body.appendChild(c);
+
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=["#ff4fa3","#fff","#ffd1dc","#ff9ac6"][Math.floor(Math.random()*4)];
+
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+/* popup */
+function openPopup(){
+  document.getElementById("popup").classList.add("active");
+
+  if(!started){
+    started=true;
+    document.getElementById("typing").innerHTML="";
+    i=0;
+    type();
+  }
+
+  confetti();
+}
+
+function closePopup(){
+  document.getElementById("popup").classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>
